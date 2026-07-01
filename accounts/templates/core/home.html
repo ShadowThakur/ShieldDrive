@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShieldDrive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-rise { animation: rise .7s ease-out both; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= HERO ================= -->
+<!-- ================= HERO / PRODUCT OVERVIEW ================= -->
+<section class="max-w-6xl mx-auto pt-20 px-6">
+
+    <div class="bg-white rounded-3xl shadow-xl px-10 py-14 relative overflow-hidden">
+
+        <!-- Abstract background accents -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-60"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-indigo-100 rounded-full blur-3xl opacity-60"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- LEFT: Product Identity -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="text-3xl">🔐</div>
+                    <h1 class="text-3xl font-semibold tracking-tight">
+                        ShieldDrive
+                    </h1>
+                </div>
+
+                <p class="text-gray-600 text-base max-w-lg">
+                    A security-first file storage system designed to protect data
+                    through encryption, access control, and continuous monitoring.
+                </p>
+
+                <!-- Feature Highlights -->
+                <div class="mt-6 grid grid-cols-2 gap-3 max-w-lg">
+                    <span class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border rounded-lg text-sm">
+                        🔐 Encrypted Storage
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border rounded-lg text-sm">
+                        📧 OTP Verification
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border rounded-lg text-sm">
+                        🚫 Brute-Force Defense
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border rounded-lg text-sm">
+                        📊 Security Logging
+                    </span>
+                </div>
+
+                <!-- CTA -->
+                <div class="mt-8 flex items-center gap-6">
+                    <a href="{% url 'register' %}"
+                       class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition">
+                        Get Started
+                    </a>
+
+                    <a href="{% url 'login' %}"
+                       class="text-sm text-gray-600 hover:text-blue-600 transition">
+                        Already using ShieldDrive? <span class="underline">Login</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Abstract Security Visualization -->
+            <div class="hidden lg:flex justify-center">
+                <div class="relative w-64 h-64">
+                    <div class="absolute inset-0 rounded-full border-2 border-blue-200"></div>
+                    <div class="absolute inset-6 rounded-full border-2 border-indigo-200"></div>
+                    <div class="absolute inset-12 rounded-full border-2 border-blue-300"></div>
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl shadow-lg">
+                            🔐
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= SECURITY PILLARS ================= -->
+<section class="max-w-6xl mx-auto mt-24 px-6 animate-rise">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center">
+
+        <div>
+            <div class="text-2xl mb-2">🔐</div>
+            <h3 class="font-medium">Encrypted Storage</h3>
+            <p class="text-sm text-gray-600 mt-1">
+                Files encrypted before persistence
+            </p>
+        </div>
+
+        <div>
+            <div class="text-2xl mb-2">🚫</div>
+            <h3 class="font-medium">Attack Protection</h3>
+            <p class="text-sm text-gray-600 mt-1">
+                Automatic lockouts on abuse
+            </p>
+        </div>
+
+        <div>
+            <div class="text-2xl mb-2">👤</div>
+            <h3 class="font-medium">User Isolation</h3>
+            <p class="text-sm text-gray-600 mt-1">
+                Strict per-user access boundaries
+            </p>
+        </div>
+
+        <div>
+            <div class="text-2xl mb-2">📊</div>
+            <h3 class="font-medium">Audit Logging</h3>
+            <p class="text-sm text-gray-600 mt-1">
+                Every sensitive action tracked
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= WHY + HOW ================= -->
+<section class="max-w-5xl mx-auto mt-28 px-6 animate-rise">
+    <div class="border-t pt-16">
+
+        <h2 class="text-xl font-semibold mb-6 text-center">
+            Why ShieldDrive Exists
+        </h2>
+
+        <ul class="text-sm text-gray-600 space-y-2 max-w-3xl mx-auto">
+            <li>• Traditional storage prioritizes convenience over security</li>
+            <li>• Limited protection against brute-force and misuse</li>
+            <li>• Poor visibility into access behavior</li>
+            <li>• Weak isolation in multi-user systems</li>
+        </ul>
+
+        <div class="mt-14">
+            <h3 class="font-medium mb-4 text-center">Secure Access Workflow</h3>
+            <ul class="text-sm text-gray-600 space-y-2 max-w-3xl mx-auto">
+                <li>1. Account creation</li>
+                <li>2. Email verification via OTP</li>
+                <li>3. Authenticated session establishment</li>
+                <li>4. Encrypted file upload</li>
+                <li>5. Continuous monitoring & logging</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="max-w-6xl mx-auto mt-28 px-6 animate-rise">
+    <h2 class="text-xl font-semibold text-center mb-10">
+        Implemented Security Features
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div class="p-6 border rounded-xl bg-white/70">
+            <h3 class="font-medium mb-2">File Encryption</h3>
+            <ul class="text-sm text-gray-600 space-y-1">
+                <li>• Data encrypted before storage</li>
+                <li>• Protects data at rest</li>
+            </ul>
+        </div>
+
+        <div class="p-6 border rounded-xl bg-white/70">
+            <h3 class="font-medium mb-2">Login Attempt Control</h3>
+            <ul class="text-sm text-gray-600 space-y-1">
+                <li>• Failed attempt tracking</li>
+                <li>• Temporary lockouts</li>
+            </ul>
+        </div>
+
+        <div class="p-6 border rounded-xl bg-white/70">
+            <h3 class="font-medium mb-2">OTP Verification</h3>
+            <ul class="text-sm text-gray-600 space-y-1">
+                <li>• Mandatory email verification</li>
+                <li>• Time-bound OTP validation</li>
+            </ul>
+        </div>
+
+        <div class="p-6 border rounded-xl bg-white/70">
+            <h3 class="font-medium mb-2">Security Event Logging</h3>
+            <ul class="text-sm text-gray-600 space-y-1">
+                <li>• Login & access events</li>
+                <li>• Anomaly detection support</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= ZERO TRUST ================= -->
+<section class="max-w-5xl mx-auto mt-28 px-6 animate-rise">
+    <div class="border-l-4 border-blue-600 pl-6">
+        <h2 class="text-lg font-semibold mb-3">
+            Zero-Trust Philosophy
+        </h2>
+        <ul class="text-sm text-gray-600 space-y-1">
+            <li>• Trust is assumed compromised</li>
+            <li>• Every access is validated</li>
+            <li>• Every action is observable</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-32 py-10 text-center">
+    <p class="text-sm text-gray-500">
+        ShieldDrive — Trust is assumed compromised
+    </p>
+    <p class="text-xs text-gray-400 mt-1">
+        Engineered by ShadowThakur
+    </p>
+</footer>
+
+</body>
+</html>

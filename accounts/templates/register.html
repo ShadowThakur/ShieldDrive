@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register – ShieldDrive</title>
+
+    <!-- Tailwind CSS (dev only) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl">
+
+    <!-- BRAND -->
+    <div class="text-center mb-6">
+        <div class="text-4xl mb-2">🔐</div>
+        <h2 class="text-3xl font-extrabold text-gray-800">
+            ShieldDrive
+        </h2>
+        <p class="text-gray-500 mt-1 text-sm">
+            Create your secure encrypted account
+        </p>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+    <div class="mb-4 bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg text-center">
+        ❌ {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- REGISTER FORM -->
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- EMAIL -->
+        <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">
+                Email address
+            </label>
+            <input
+                type="email"
+                name="email"
+                required
+                placeholder="you@example.com"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                       focus:outline-none focus:ring-2 focus:ring-green-500
+                       focus:border-green-500 transition"
+            >
+        </div>
+
+        <!-- USERNAME -->
+        <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">
+                Username
+            </label>
+            <input
+                type="text"
+                name="username"
+                required
+                placeholder="Choose a username"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                       focus:outline-none focus:ring-2 focus:ring-green-500
+                       focus:border-green-500 transition"
+            >
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">
+                Password
+            </label>
+            <input
+                type="password"
+                name="password"
+                required
+                placeholder="Create a strong password"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                       focus:outline-none focus:ring-2 focus:ring-green-500
+                       focus:border-green-500 transition"
+            >
+            <p class="mt-1 text-xs text-gray-400">
+                Use a strong password. Never share your credentials.
+            </p>
+        </div>
+
+        <!-- REGISTER BUTTON -->
+        <button
+            type="submit"
+            class="w-full bg-green-600 hover:bg-green-700
+                   active:scale-[0.98]
+                   transition-all duration-150
+                   text-white py-3 rounded-lg font-semibold text-lg">
+            Create Account
+        </button>
+    </form>
+
+    <!-- DIVIDER -->
+    <div class="flex items-center my-6">
+        <div class="flex-grow border-t"></div>
+        <span class="px-3 text-xs text-gray-400">Already registered?</span>
+        <div class="flex-grow border-t"></div>
+    </div>
+
+    <!-- LOGIN CTA -->
+    <div class="text-center">
+        <a href="/login/"
+           class="inline-flex items-center justify-center
+                  px-6 py-2 bg-gray-200 hover:bg-gray-300
+                  text-gray-800 rounded-lg text-sm font-medium
+                  transition">
+            ← Back to Login
+        </a>
+    </div>
+
+    <!-- FOOT NOTE -->
+    <p class="mt-6 text-xs text-gray-400 text-center">
+        🔐 Your data is protected with zero-knowledge encryption.<br>
+        We never store your encryption keys.
+    </p>
+
+</div>
+
+</body>
+</html>

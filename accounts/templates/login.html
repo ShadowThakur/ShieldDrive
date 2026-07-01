@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login – ShieldDrive</title>
+
+    <!-- Tailwind CSS -->
+     <style>
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-success {
+  animation: successPop 0.35s ease-out;
+}
+</style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl">
+
+    <!-- LOGO / BRAND -->
+    <div class="text-center mb-6">
+        <div class="text-4xl mb-2">🔐</div>
+        <h2 class="text-3xl font-extrabold text-gray-800">
+            ShieldDrive
+        </h2>
+        <p class="text-gray-500 mt-1 text-sm">
+            Secure encrypted file storage
+        </p>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+    <div class="mb-4 bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg text-center">
+        ❌ {{ error }}
+    </div>
+    {% endif %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="mb-4 bg-green-50 border border-green-200
+                text-green-700 text-sm p-3 rounded-lg text-center
+                animate-success">
+      ✅ {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+    <!-- LOGIN FORM -->
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- USERNAME -->
+        <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">
+                Username
+            </label>
+            <input
+                id="username-input"
+                type="text"
+                name="username"
+                required
+                placeholder="Enter your username"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+            >
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">
+                Password
+            </label>
+            <input
+                type="password"
+                name="password"
+                required
+                placeholder="Enter your password"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+            >
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button
+            class="w-full bg-blue-600 hover:bg-blue-700
+                   active:scale-[0.98]
+                   transition-all duration-150
+                   text-white py-3 rounded-lg font-semibold text-lg">
+            Login
+        </button>
+    </form>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="mt-4 text-center">
+        <a href="{% url 'forgot_password' %}"
+           class="text-sm text-blue-600 hover:text-blue-700 hover:underline transition">
+            Forgot your password?
+        </a>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="flex items-center my-6">
+        <div class="flex-grow border-t"></div>
+        <span class="px-3 text-xs text-gray-400">New here?</span>
+        <div class="flex-grow border-t"></div>
+    </div>
+
+    <!-- REGISTER CTA -->
+    <div class="text-center">
+        <a href="/register/"
+           class="inline-flex items-center justify-center
+                  px-6 py-2 bg-gray-200 hover:bg-gray-300
+                  text-gray-800 rounded-lg text-sm font-medium
+                  transition">
+            Create an Account
+        </a>
+    </div>
+
+    <!-- FOOT NOTE -->
+    <p class="mt-6 text-xs text-gray-400 text-center">
+        Protected with client-side AES encryption
+    </p>
+
+</div>
+<script>
+  const usernameInput = document.getElementById("username-input");
+  if (usernameInput) {
+    usernameInput.focus();
+  }
+
+
+
+  const successBox = document.getElementById("success-box");
+  if (successBox) {
+    setTimeout(() => {
+      successBox.style.transition = "opacity 0.5s ease";
+      successBox.style.opacity = "0";
+      setTimeout(() => successBox.remove(), 500);
+    }, 5000); // 5 seconds
+  }
+
+
+</script>
+
+</body>
+</html>

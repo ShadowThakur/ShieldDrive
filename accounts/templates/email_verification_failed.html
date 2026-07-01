@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Verification Failed – ShieldDrive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-red-50 to-red-100 min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl text-center">
+
+  <!-- ICON -->
+  <div class="text-5xl mb-4">❌</div>
+
+  <!-- TITLE -->
+  <h2 class="text-3xl font-extrabold text-red-700">
+    Verification Failed
+  </h2>
+
+  <!-- MESSAGE -->
+  <p class="text-gray-700 mt-4 text-sm leading-relaxed">
+    The email verification link you used is
+    <b>invalid, expired, or already used</b>.
+  </p>
+
+  <!-- INFO BOX -->
+  <div class="mt-5 bg-red-50 border border-red-200
+              text-red-700 text-sm p-4 rounded-lg">
+    🔒 For security reasons, unverified accounts cannot be activated.
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="mt-6 space-y-3">
+    <a href="{% url 'register' %}"
+       class="inline-flex items-center justify-center
+              w-full px-6 py-3 bg-red-600 hover:bg-red-700
+              active:scale-[0.98]
+              transition-all duration-150
+              text-white rounded-lg font-semibold text-sm">
+      🔁 Register Again
+    </a>
+
+    <a href="{% url 'login' %}"
+       class="inline-flex items-center justify-center
+              w-full px-6 py-3 bg-gray-200 hover:bg-gray-300
+              text-gray-800 rounded-lg font-semibold text-sm transition">
+      ← Back to Login
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <p class="mt-6 text-xs text-gray-400">
+    ShieldDrive protects accounts using email verification
+  </p>
+
+</div>
+
+</body>
+</html>

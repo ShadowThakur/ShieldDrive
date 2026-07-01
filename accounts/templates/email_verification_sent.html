@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Your Email – ShieldDrive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl text-center">
+
+  <div class="text-4xl mb-4">🔐</div>
+
+  <h2 class="text-3xl font-extrabold text-gray-800">
+    Verify Your Email
+  </h2>
+
+  <p class="text-gray-600 mt-4 text-sm leading-relaxed">
+    We’ve sent a <b>6-digit OTP</b> to your registered email address.
+    <br><br>
+    Please enter the OTP to activate your ShieldDrive account.
+  </p>
+
+  <div class="mt-4 bg-blue-50 border border-blue-200 text-blue-700
+              text-sm p-3 rounded-lg">
+    ⏱ OTP is valid for 10 minutes
+  </div>
+
+  <div class="mt-6">
+    <a href="{% url 'verify_otp' %}"
+       class="inline-flex items-center justify-center
+              px-6 py-3 bg-blue-600 hover:bg-blue-700
+              text-white rounded-lg font-semibold transition">
+      Enter OTP
+    </a>
+  </div>
+
+  <p class="mt-6 text-xs text-gray-400">
+    Didn’t receive the email? Check spam or promotions folder.
+  </p>
+
+</div>
+
+</body>
+</html>

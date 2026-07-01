@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Files – ShieldDrive</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% load static %}
+</head>
+
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen px-4 py-8">
+
+<div class="max-w-5xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+
+    <!-- HEADER -->
+    <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-800 text-center">
+            📁 Your Encrypted Files
+        </h2>
+        <p class="text-center text-gray-500 mt-1 text-sm">
+            Files are encrypted client-side. Only you can decrypt them.
+        </p>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <div class="flex flex-col md:flex-row gap-3 mb-6">
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search files..."
+            class="flex-1 p-3 border rounded-lg text-sm
+                   focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            oninput="filterFiles()"
+        >
+
+        <select
+            id="dateFilter"
+            class="md:w-1/3 p-3 border rounded-lg text-sm"
+            onchange="filterFiles()"
+        >
+            <option value="all">All files</option>
+            <option value="today">Uploaded today</option>
+            <option value="7days">Last 7 days</option>
+        </select>
+    </div>
+
+    <!-- FILE LIST -->
+    <div class="space-y-4">
+
+        {% for f in files %}
+        <div
+            class="file-item flex flex-col md:flex-row md:items-center
+                   justify-between bg-gray-50 p-4 rounded-xl border"
+            data-name="{{ f.file.name|lower }}"
+            data-date="{{ f.uploaded_at|date:'Y-m-d' }}"
+        >
+
+            <!-- FILE INFO -->
+            <div class="md:w-2/3">
+                <p class="text-gray-800 text-sm font-semibold truncate">
+                    📄 {{ f.file.name|cut:"encrypted/" }}
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    📦 {{ f.size|filesizeformat }}
+                    · 🕒 {{ f.uploaded_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    ⬇ Downloads: {{ f.download_count }}
+                    {% if f.last_downloaded_at %}
+                        · Last: {{ f.last_downloaded_at|date:"d M, h:i A" }}
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex gap-2 mt-4 md:mt-0">
+                <button
+                    type="button"
+                    data-file-id="{{ f.id }}"
+                    data-file-name="{{ f.file.name }}"
+                    onclick="downloadAndDecrypt(this)"
+                    class="bg-green-600 hover:bg-green-700
+                           text-white px-4 py-2 rounded-lg
+                           text-sm font-medium transition">
+                    🔓 Download
+                </button>
+
+                <button
+                    type="button"
+                    data-delete-url="{% url 'delete_file' f.id %}"
+                    onclick="openDeleteModal(this)"
+                    class="bg-red-600 hover:bg-red-700
+                           text-white px-4 py-2 rounded-lg
+                           text-sm font-medium transition">
+                    🗑 Delete
+                </button>
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-500 text-sm">
+            No encrypted files found.
+        </p>
+        {% endfor %}
+
+    </div>
+
+    <!-- BACK -->
+    <div class="mt-8 text-center">
+        <a href="/dashboard/"
+           class="inline-flex items-center gap-2 px-4 py-2
+                  bg-gray-200 hover:bg-gray-300
+                  text-gray-800 rounded-lg text-sm transition">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+<!-- 🔓 DECRYPT MODAL -->
+<div id="decryptModal"
+     class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+
+  <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-xl">
+
+    <h3 class="text-xl font-bold text-gray-800 mb-2">
+      🔓 Decrypt File
+    </h3>
+
+    <p class="text-sm text-gray-500 mb-4">
+      Paste your encryption key to decrypt and download the file.
+    </p>
+
+    <input
+      id="decryptKeyInput"
+      type="text"
+      placeholder="Paste AES key (base64)"
+      class="w-full p-3 border rounded-lg text-sm
+             focus:ring-2 focus:ring-green-500 focus:outline-none"
+    >
+
+    <p id="decryptError"
+       class="hidden mt-2 text-sm text-red-600 font-semibold">
+      ❌ Invalid key. Please try again.
+    </p>
+
+    <div class="flex gap-3 mt-6">
+      <button
+        onclick="confirmDecrypt()"
+        class="flex-1 bg-green-600 hover:bg-green-700
+               text-white py-2 rounded-lg font-medium">
+        Decrypt & Download
+      </button>
+
+      <button
+        onclick="closeDecryptModal()"
+        class="flex-1 bg-gray-300 hover:bg-gray-400
+               text-gray-800 py-2 rounded-lg font-medium">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ SUCCESS TOAST -->
+<div id="successToast"
+     class="hidden fixed top-6 right-6 bg-green-600 text-white
+            px-6 py-3 rounded-lg shadow-lg z-50">
+  ✅ File decrypted and downloaded successfully
+</div>
+
+<!-- 🗑 DELETE MODAL -->
+<div id="deleteModal"
+     class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+
+  <div class="bg-white w-full max-w-sm p-6 rounded-xl shadow-xl">
+
+    <h3 class="text-lg font-bold text-gray-800">
+      🗑 Delete File
+    </h3>
+
+    <p class="text-sm text-gray-500 mt-2">
+      This encrypted file will be permanently deleted.
+      This action cannot be undone.
+    </p>
+
+    <div class="flex gap-3 mt-6">
+      <button
+        onclick="closeDeleteModal()"
+        class="flex-1 bg-gray-200 hover:bg-gray-300
+               text-gray-800 py-2 rounded-lg text-sm">
+        Cancel
+      </button>
+
+      <a
+        id="confirmDeleteBtn"
+        href="#"
+        class="flex-1 bg-red-600 hover:bg-red-700
+               text-white py-2 rounded-lg text-sm text-center">
+        Delete
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="{% static 'decrypt.js' %}"></script>
+</body>
+</html>
